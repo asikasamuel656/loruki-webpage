@@ -1,0 +1,303 @@
+:root{
+    --primary-color: #047aed;
+    --secondary-color: #1c3fa8;
+    --dark-color:#002240;
+    --light-color:#f4f4f4;
+    --success-color:#5cb85c;
+    --error-color:#d953f4;
+}
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+body{
+    color: #333;
+    line-height: 1.6;
+}
+ul{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+    color: #333;
+}
+h1,h2{
+    font-weight: 300;
+    line-height: 1.2;
+    margin: 10px 0;
+}
+p{
+    margin: 10px 0;
+}
+img{
+    width: 100%;
+}
+/* Nav Bar */
+.nav-bar{
+    background-color: var(--primary-color);
+    color: #ffffff;
+    height: 70px;
+}
+nav>ul{
+    display: flex;
+}
+nav>ul>li>a{
+    color: white;
+    padding: 10px;
+    margin: 0 5px;
+}
+nav>ul>li>a:hover{
+    border-bottom: 2px solid white;
+}
+code,pre{
+    background-color: #333;
+    color: white;
+    padding: 10px;
+}
+
+/* show case */
+.showcase{
+    height: 400px;
+    background-color:  var(--primary-color);
+    color: #ffffff;
+    position: relative;
+}
+.showcase-Text>h1{
+    font-size: 40px;
+}
+.showcase-Text>p{
+    margin:  10px 0;
+}
+.showcase .grid{
+    grid-template-columns: 55% 45%;
+    gap: 30px;
+    overflow: visible;
+}
+.showcase-Text{
+    animation-name: slideInFromLeft;
+    animation-duration: 1s;
+    animation-timing-function: ease-in;
+}
+.showcase-form{
+    position: relative;
+    top: 20px;
+    height: auto;
+    width: 270px;
+    /* padding: 40px; */
+    z-index: 100;
+
+     animation-name: slideInFromRight;
+    animation-duration: 1s;
+    animation-timing-function: ease-in;
+}
+/* .form-control{
+    margin: 30px 0;
+} */
+input[type="text"], 
+input[type="email"]{
+    border: 0;
+    border-bottom: 1px solid #e4becb;
+    width: 100%;
+    padding: 3px;
+    font-size: 16px;
+}
+input:focus{
+    outline: none;
+}
+.showcase::before,
+.showcase::after{
+    content: "";
+    position: absolute;
+    height: 100px;
+    bottom: -70px;
+    right: 0;
+    left: 0;
+    background: white;
+    transform: skewY(-3deg);
+    -webkit-transform: skewY(-3deg);
+    -moz-transform: skewY(-3deg);
+    -ms-transform: skewY(-3deg);
+}
+
+/* stats section  */
+.stats{
+    padding-top: 100px;
+    animation-name: slideInFromBottom;
+    animation-duration: 1s;
+    animation-timing-function: ease-in;
+}
+.stats-heading{
+    max-width: 500px;
+    margin: auto;
+}
+.stats .grid h3{
+    font-size: 35px;
+}
+.stats .grid h3{
+    font-size: 20px;
+    font-weight: bold;
+}
+.CLI .grid{
+ grid-template-columns: repeat(3, 1fr);
+ grid-template-rows: repeat(2, 1fr);
+}
+/*the first child is image*/
+/*i want it to go from one them span two*/
+.CLI .grid>*:first-child{
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+}
+
+/*cloud*/
+
+.cloud .grid{
+    grid-template-columns: 4fr 3fr;
+}
+/* features */
+
+.features-head img,
+.docs-head img{
+    width: 100px;
+    justify-self:flex-end;
+}
+.features-sub-head img{
+    width: 300px;
+    justify-self:flex-end;
+}
+.features-main .card>i{
+    margin-right: 20px;
+}
+.features-main .grid{
+    padding: 30px;
+}
+.features-main .grid>*:first-child{
+    grid-column:1 / span 3;
+}
+.features-main .grid>*:Nth-child(2){
+    grid-column:1 / span 2;
+}
+/* DOCS */
+.docs-main h3{
+    margin: 20px 0;
+}
+.docs-main .grid{
+    grid-template-columns: 1fr 2fr;
+    align-items: flex-start;
+}
+.docs-main nav>ul{
+    font-size: 17px;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #ccc;
+}
+.docs-main a:hover{
+    font-weight: bold;
+}
+
+/* footer */
+.footer .social a{
+    margin: 0  10px;
+}
+/* animation */
+@keyframes slideInFromLeft{
+    0%{
+        transform: translateX(-100%);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+@keyframes slideInFromRight{
+    0%{
+        transform: translateX(100%);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+@keyframes slideInFromTop{
+    0%{
+        transform: translateY(-100%);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+@keyframes slideInFromBottom{
+    0%{
+        transform: translateY(100%);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+/* tablet and under */
+@media (max-width:768px){
+    .grid,
+    .showcase .grid,
+    .stats .grid,
+    .CLI .grid,
+    .Cloud .grid,
+    .features-head .grid,
+    .features-sub-head .grid,
+    .features-main .grid,
+    .docs-main .grid,
+    .docs-head .grid{
+        grid-template-columns:1fr;
+        grid-template-rows: 1fr;
+    }
+    .showcase{
+        height: auto;
+    }
+    .showcase-form{
+        justify-self: center;
+        margin: auto;
+
+         animation-name: slideInFromBottom;
+        animation-duration: 1s;
+        animation-timing-function: ease-in;
+    }
+    .showcase-Text{
+        text-align: center;
+        margin-top: 40px;
+
+        animation-name: slideInFromTop;
+        animation-duration: 1s;
+        animation-timing-function: ease-in;
+    }
+    .CLI .grid>*:first-child{
+    grid-column: 1 ;
+    grid-row: 1 ;
+    }
+    .features-head,
+    .features-sub-head,
+    .docs-head{
+        text-align: center;
+    }
+    .features-head img,
+    .features-sub-head img,
+    .docs-head img{
+        justify-self: center;
+    }
+    .features-main .grid>*:first-child,
+    .features-main .grid>*:nth-child(2){
+        grid-column: 1;
+    }
+    
+}
+/* mobile */
+@media (max-width:500px){
+    .nav-bar{
+        height: 110px;
+    }
+    .nav-bar .flex{
+        flex-direction: column;
+    }
+    .nav-bar ul{
+        padding: 10px;
+        background-color: rgba(0, 0, 0,0.1);
+    }
+
+}
